@@ -1,0 +1,989 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Miguel 🤍 | 1 Mês</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Estilos CSS -->
+    <style>
+        :root {
+            --bg-primary: #fff5f7;
+            --bg-secondary: #ffe4e9;
+            --rose-light: #fce4ec;
+            --rose-medium: #e87995;
+            --rose-dark: #c25271;
+            --gold: #d4af37;
+            --gold-light: #f3e5ab;
+            --white: #ffffff;
+            --text-dark: #4a3b40;
+            --text-muted: #8c737c;
+            
+            --glass-bg: rgba(255, 255, 255, 0.75);
+            --glass-border: rgba(255, 255, 255, 0.6);
+            --glass-shadow: 0 8px 32px 0 rgba(232, 121, 149, 0.15);
+            
+            --transition-smooth: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            --font-serif: 'Playfair Display', serif;
+            --font-sans: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg-primary);
+            background-image: linear-gradient(135deg, #fff5f7 0%, #ffe4e9 50%, #fce4ec 100%);
+            color: var(--text-dark);
+            font-family: var(--font-sans);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* TELA DE CARREGAMENTO */
+        .loader-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: var(--bg-primary);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 99999;
+            transition: opacity 0.6s ease, visibility 0.6s ease;
+        }
+
+        .loader-screen.fade-out {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .loader-content {
+            text-align: center;
+        }
+
+        .loader-heart {
+            width: 40px;
+            height: 40px;
+            background-color: var(--rose-medium);
+            position: relative;
+            transform: rotate(45deg);
+            animation: pulseLoader 1.2s infinite ease-in-out;
+            margin: 0 auto 20px auto;
+        }
+
+        .loader-heart::before,
+        .loader-heart::after {
+            content: '';
+            width: 40px;
+            height: 40px;
+            background-color: var(--rose-medium);
+            border-radius: 50%;
+            position: absolute;
+        }
+
+        .loader-heart::before { top: -20px; left: 0; }
+        .loader-heart::after { top: 0; left: -20px; }
+
+        .loader-content p {
+            font-family: var(--font-serif);
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            letter-spacing: 0.5px;
+        }
+
+        @keyframes pulseLoader {
+            0% { transform: scale(0.9) rotate(45deg); opacity: 0.7; }
+            50% { transform: scale(1.15) rotate(45deg); opacity: 1; filter: drop-shadow(0 0 10px var(--rose-medium)); }
+            100% { transform: scale(0.9) rotate(45deg); opacity: 0.7; }
+        }
+
+        /* FUNDO DINÂMICO */
+        .background-effects {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .glow-orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.4;
+            animation: floatOrb 15s infinite alternate ease-in-out;
+        }
+
+        .orb-1 { width: 300px; height: 300px; background: #ffccd5; top: -10%; left: -10%; }
+        .orb-2 { width: 350px; height: 350px; background: #fae1dd; bottom: -10%; right: -10%; animation-delay: -5s; }
+        .orb-3 { width: 200px; height: 200px; background: var(--gold-light); top: 40%; left: 60%; animation-delay: -2s; opacity: 0.2; }
+
+        @keyframes floatOrb {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(30px, 40px) scale(1.1); }
+        }
+
+        .floating-heart {
+            position: absolute;
+            color: var(--rose-medium);
+            opacity: 0.3;
+            animation: floatUpward linear forwards;
+            user-select: none;
+        }
+
+        @keyframes floatUpward {
+            0% { transform: translateY(105vh) scale(0.6) rotate(0deg); opacity: 0; }
+            20% { opacity: 0.5; }
+            100% { transform: translateY(-10vh) scale(1.2) rotate(360deg); opacity: 0; }
+        }
+
+        /* CABEÇALHO */
+        .site-header {
+            position: relative;
+            z-index: 10;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 24px;
+            max-width: 800px;
+            width: 100%;
+            margin: 0 auto;
+            gap: 12px;
+            flex-wrap: nowrap;
+        }
+
+        .header-left, .header-right {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-shrink: 0;
+        }
+
+        .live-clock, .session-timer, .icon-btn {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            background: var(--glass-bg);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            padding: 6px 12px;
+            border-radius: 20px;
+            border: 1px solid var(--glass-border);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+            white-space: nowrap;
+            flex-shrink: 0;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .icon-btn {
+            cursor: pointer;
+            transition: background 0.3s ease, color 0.3s ease;
+            font-weight: 500;
+        }
+
+        .icon-btn:hover {
+            background: var(--white);
+            color: var(--rose-dark);
+        }
+
+        .icon-btn.playing {
+            background: linear-gradient(135deg, var(--rose-medium), var(--rose-dark));
+            color: var(--white);
+            border-color: transparent;
+            animation: musicPulse 2s infinite alternate ease-in-out;
+            box-shadow: 0 0 15px rgba(232, 121, 149, 0.6);
+        }
+
+        @keyframes musicPulse {
+            0% { transform: scale(1); box-shadow: 0 0 10px rgba(232, 121, 149, 0.4); }
+            100% { transform: scale(1.06); box-shadow: 0 0 20px rgba(232, 121, 149, 0.8); }
+        }
+
+        /* ESTRUTURA PRINCIPAL */
+        .main-container {
+            position: relative;
+            z-index: 10;
+            max-width: 680px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 10px 20px 60px 20px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+        }
+
+        /* HERO */
+        .hero-section {
+            text-align: center;
+            padding: 20px 0;
+            animation: fadeInDown 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        .badge-welcome {
+            display: inline-block;
+            font-size: 0.8rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--rose-dark);
+            background: rgba(232, 121, 149, 0.1);
+            padding: 6px 16px;
+            border-radius: 30px;
+            margin-bottom: 15px;
+            border: 1px solid rgba(232, 121, 149, 0.2);
+        }
+
+        .hero-title {
+            font-family: var(--font-serif);
+            font-size: clamp(3rem, 7vw, 4.5rem);
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 10px;
+            background: linear-gradient(135deg, var(--text-dark) 0%, var(--rose-dark) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -1px;
+        }
+
+        .hero-subtitle {
+            font-size: 1rem;
+            color: var(--text-muted);
+            font-weight: 300;
+            max-width: 400px;
+            margin: 0 auto;
+            line-height: 1.5;
+        }
+
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .section-title-wrapper {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .section-title-wrapper h2 {
+            font-family: var(--font-serif);
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 4px;
+        }
+
+        .section-title-wrapper .sub-line {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        /* CARTA INTERATIVA */
+        .letter-section { position: relative; }
+
+        .envelope-wrapper {
+            width: 100%;
+            min-height: 220px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .envelope {
+            width: 280px;
+            height: 180px;
+            background: linear-gradient(135deg, #fff0f3 0%, #ffd1dc 100%);
+            border-radius: 12px;
+            box-shadow: 0 15px 35px rgba(232, 121, 149, 0.2);
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: var(--transition-smooth);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+        }
+
+        .envelope:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(232, 121, 149, 0.3);
+        }
+
+        .envelope-flap {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 0;
+            border-left: 140px solid transparent;
+            border-right: 140px solid transparent;
+            border-top: 95px solid #f8bbd0;
+            transform-origin: top;
+            transition: transform 0.4s ease;
+            z-index: 3;
+        }
+
+        .envelope-seal {
+            position: absolute;
+            z-index: 4;
+            font-size: 1.8rem;
+            background: var(--white);
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            top: 65px;
+            border: 1px solid var(--gold-light);
+            transition: transform 0.3s ease;
+        }
+
+        .envelope:hover .envelope-seal { transform: scale(1.1) rotate(10deg); }
+
+        .envelope-instruction {
+            position: absolute;
+            bottom: 15px;
+            font-size: 0.8rem;
+            color: var(--rose-dark);
+            font-weight: 500;
+            letter-spacing: 0.5px;
+            z-index: 2;
+        }
+
+        .letter-paper {
+            background: var(--white);
+            width: 100%;
+            max-width: 500px;
+            padding: 35px 30px;
+            border-radius: 16px;
+            box-shadow: 0 20px 50px rgba(232, 121, 149, 0.2);
+            position: relative;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            animation: openLetterAnimation 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            z-index: 10;
+        }
+
+        @keyframes openLetterAnimation {
+            0% { transform: scale(0.8) translateY(20px); opacity: 0; }
+            100% { transform: scale(1) translateY(0); opacity: 1; }
+        }
+
+        .close-letter-btn {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: var(--bg-primary);
+            border: none;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: var(--transition-smooth);
+        }
+
+        .close-letter-btn:hover { background: var(--rose-medium); color: var(--white); }
+
+        .letter-header { text-align: center; margin-bottom: 25px; }
+
+        .letter-date {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--rose-dark);
+            font-weight: 600;
+        }
+
+        .gold-divider {
+            width: 40px;
+            height: 2px;
+            background: var(--gold);
+            margin: 10px auto 0 auto;
+            border-radius: 2px;
+        }
+
+        .letter-body {
+            min-height: 120px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .letter-body p {
+            font-family: var(--font-sans);
+            font-size: 1rem;
+            line-height: 1.8;
+            color: var(--text-dark);
+            text-align: center;
+            white-space: pre-wrap; 
+        }
+
+        .hidden { display: none !important; }
+
+        /* MENSAGENS E ELOGIOS */
+        .message-generator-section {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 30px 25px;
+            box-shadow: var(--glass-shadow);
+            position: relative;
+            transition: var(--transition-smooth);
+        }
+
+        .glass-card:hover {
+            border-color: rgba(232, 121, 149, 0.4);
+            box-shadow: 0 12px 40px rgba(232, 121, 149, 0.2);
+        }
+
+        /* CAIXA DE ELOGIOS ESTÁVEL */
+        .message-card {
+            height: 165px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .quote-icon {
+            font-family: var(--font-serif);
+            font-size: 2.2rem;
+            color: var(--rose-medium);
+            opacity: 0.4;
+            line-height: 0.4;
+            margin-bottom: 6px;
+        }
+
+        .quote-icon.right { margin-bottom: 0; margin-top: 6px; }
+
+        .message-text {
+            font-size: 1.05rem;
+            line-height: 1.5;
+            color: var(--text-dark);
+            font-weight: 500;
+            animation: fadeInText 0.4s ease forwards;
+            padding: 0 10px;
+        }
+
+        @keyframes fadeInText {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .action-wrapper {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        /* BOTÕES 100% TRAVADOS E ESTÁVEIS (SEM PISCAR) */
+        .primary-btn {
+            background: linear-gradient(135deg, var(--rose-medium) 0%, var(--rose-dark) 100%);
+            color: var(--white);
+            border: none;
+            padding: 14px 28px;
+            border-radius: 30px;
+            font-family: var(--font-sans);
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 6px 20px rgba(232, 121, 149, 0.35);
+            transition: box-shadow 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            position: relative;
+            outline: none;
+            transform: none !important;
+        }
+
+        .primary-btn:hover:not(:disabled) {
+            box-shadow: 0 8px 25px rgba(232, 121, 149, 0.5);
+            transform: none !important;
+        }
+
+        .primary-btn:active:not(:disabled) {
+            transform: none !important;
+        }
+
+        .primary-btn.secondary {
+            background: var(--white);
+            color: var(--rose-dark);
+            border: 1px solid rgba(232, 121, 149, 0.3);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+        }
+
+        .primary-btn.secondary:hover:not(:disabled) {
+            background: var(--rose-light);
+        }
+        
+        .primary-btn:disabled {
+            background: #e0e0e0;
+            color: #9e9e9e;
+            border-color: #d6d6d6;
+            cursor: not-allowed;
+            box-shadow: none;
+            transform: none !important;
+        }
+
+        /* NOTIFICAÇÃO TOAST */
+        .toast-notification {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%) translateY(150px);
+            background: var(--text-dark);
+            color: var(--white);
+            padding: 14px 24px;
+            border-radius: 12px;
+            font-size: 0.95rem;
+            text-align: center;
+            width: 90%;
+            max-width: 400px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+            z-index: 10000;
+            line-height: 1.4;
+        }
+
+        .toast-notification.show {
+            transform: translateX(-50%) translateY(0);
+        }
+        
+        .toast-notification span.highlight {
+            color: var(--gold-light);
+            font-weight: 600;
+        }
+
+        .site-footer {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            padding: 20px;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            border-top: 1px solid rgba(232, 121, 149, 0.1);
+            margin-top: auto;
+        }
+
+        @media (max-width: 480px) {
+            .site-header { padding: 15px 12px; gap: 6px; }
+            .live-clock, .session-timer, .icon-btn { font-size: 0.72rem; padding: 5px 8px; }
+            .main-container { padding: 10px 16px 40px 16px; gap: 30px; }
+            .envelope { width: 250px; height: 160px; }
+            .envelope-flap { border-left: 125px solid transparent; border-right: 125px solid transparent; border-top: 85px solid #f8bbd0; }
+            .letter-paper { padding: 25px 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="loader" class="loader-screen">
+        <div class="loader-content">
+            <div class="loader-heart"></div>
+            <p>Carregando momentos especiais...</p>
+        </div>
+    </div>
+
+    <div class="background-effects">
+        <div class="glow-orb orb-1"></div>
+        <div class="glow-orb orb-2"></div>
+        <div class="glow-orb orb-3"></div>
+        <div id="particles-container"></div>
+    </div>
+
+    <header class="site-header">
+        <div class="header-left">
+            <span class="live-clock" id="live-clock">00:00:00</span>
+        </div>
+        <div class="header-right">
+            <div class="session-timer" title="Tempo navegando">
+                ⏱️ <span id="timer-counter">00:00</span>
+            </div>
+            <button id="audio-toggle" class="icon-btn" aria-label="Ativar trilha sonora" title="Ligar Melodia">
+                🎵 <span id="audio-status">Off 🔇</span>
+            </button>
+        </div>
+    </header>
+
+    <main class="main-container">
+        
+        <section class="hero-section">
+            <div class="badge-welcome">1 Mês de Namoro 🎉</div>
+            <h1 class="hero-title">Miguel</h1>
+            <p class="hero-subtitle">Um cantinho especial para celebrar nosso primeiro mês juntos e demonstrar o tamanho do meu amor por você.</p>
+        </section>
+
+        <section class="letter-section">
+            <div class="section-title-wrapper">
+                <h2>Uma Carta para Você</h2>
+                <span class="sub-line">Toque para abrir</span>
+            </div>
+
+            <div class="envelope-wrapper" id="envelope-wrapper">
+                <div class="envelope" id="envelope">
+                    <div class="envelope-flap"></div>
+                    <div class="envelope-pocket"></div>
+                    <div class="envelope-seal">💌</div>
+                    <div class="envelope-instruction">Toque para ler</div>
+                </div>
+
+                <div class="letter-paper hidden" id="letter-paper">
+                    <button class="close-letter-btn" id="close-letter" title="Fechar carta">✕</button>
+                    <div class="letter-header">
+                        <span class="letter-date">Nosso Primeiro Mês</span>
+                        <div class="gold-divider"></div>
+                    </div>
+                    <div class="letter-body">
+                        <p id="typewriter-text"></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="message-generator-section">
+            <div class="section-title-wrapper">
+                <h2>Elogios & Afetos</h2>
+                <span class="sub-line">Tudo o que torna você incrível</span>
+            </div>
+
+            <div class="glass-card message-card">
+                <div class="quote-icon">❝</div>
+                <p id="dynamic-message" class="message-text">Toque no botão abaixo para ler algo especial sobre você.</p>
+                <div class="quote-icon right">❞</div>
+            </div>
+
+            <div class="action-wrapper">
+                <button id="new-message-btn" class="primary-btn">
+                    <span>Novo Elogio ✨</span>
+                </button>
+                
+                <button id="share-love-btn" class="primary-btn secondary">
+                    <span id="share-love-text">Compartilhar Amor 🤍</span>
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <div id="toast" class="toast-notification"></div>
+
+    <footer class="site-footer">
+        <p>Feito com carinho para Miguel ❤️</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+
+            // Loader
+            const loader = document.getElementById('loader');
+            setTimeout(() => {
+                loader.classList.add('fade-out');
+                setTimeout(() => loader.remove(), 600);
+            }, 800);
+
+            // Relógio
+            const liveClockEl = document.getElementById('live-clock');
+            setInterval(() => {
+                liveClockEl.textContent = new Date().toLocaleTimeString('pt-BR');
+            }, 1000);
+
+            // Contador
+            let secondsElapsed = 0;
+            const timerCounterEl = document.getElementById('timer-counter');
+            setInterval(() => {
+                secondsElapsed++;
+                const mins = Math.floor(secondsElapsed / 60).toString().padStart(2, '0');
+                const secs = (secondsElapsed % 60).toString().padStart(2, '0');
+                timerCounterEl.textContent = `${mins}:${secs}`;
+            }, 1000);
+
+            // MOTOR DE ÁUDIO COM MELODIA DE ACORDES ATMOSFÉRICOS (Cmaj7, Am7, Fmaj7, G6)
+            const audioToggle = document.getElementById('audio-toggle');
+            const audioStatus = document.getElementById('audio-status');
+            let isPlaying = false;
+            let audioCtx = null;
+            let musicInterval = null;
+
+            const ambientChords = [
+                [261.63, 329.63, 392.00, 523.25], // Cmaj7
+                [220.00, 261.63, 329.63, 392.00], // Am7
+                [174.61, 220.00, 261.63, 349.23], // Fmaj7
+                [196.00, 246.94, 293.66, 392.00]  // G6
+            ];
+            let chordIndex = 0;
+
+            function initAudio() {
+                if (!audioCtx) {
+                    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                }
+                if (audioCtx.state === 'suspended') {
+                    audioCtx.resume();
+                }
+            }
+
+            function playAmbientPad() {
+                if (!isPlaying) return;
+                try {
+                    initAudio();
+                    if (audioCtx.state === 'suspended') return;
+                    
+                    const currentChord = ambientChords[chordIndex % ambientChords.length];
+                    chordIndex++;
+
+                    currentChord.forEach((freq, i) => {
+                        const osc = audioCtx.createOscillator();
+                        const gain = audioCtx.createGain();
+                        const filter = audioCtx.createBiquadFilter();
+                        
+                        osc.type = 'sine';
+                        osc.frequency.setValueAtTime(freq + (i * 0.3), audioCtx.currentTime);
+                        
+                        filter.type = 'lowpass';
+                        filter.frequency.setValueAtTime(600, audioCtx.currentTime);
+
+                        const now = audioCtx.currentTime;
+                        gain.gain.setValueAtTime(0.0001, now);
+                        gain.gain.linearRampToValueAtTime(0.015, now + 1.8);
+                        gain.gain.exponentialRampToValueAtTime(0.0001, now + 5.0);
+                        
+                        osc.connect(filter);
+                        filter.connect(gain);
+                        gain.connect(audioCtx.destination);
+                        
+                        osc.start(now);
+                        osc.stop(now + 5.0);
+                    });
+                } catch (e) {}
+            }
+
+            audioToggle.addEventListener('click', () => {
+                initAudio();
+                if (!isPlaying) {
+                    isPlaying = true;
+                    audioStatus.textContent = 'On 🎵';
+                    audioToggle.classList.add('playing');
+                    playAmbientPad();
+                    if (!musicInterval) {
+                        musicInterval = setInterval(playAmbientPad, 4500);
+                    }
+                } else {
+                    isPlaying = false;
+                    audioStatus.textContent = 'Off 🔇';
+                    audioToggle.classList.remove('playing');
+                    if (musicInterval) {
+                        clearInterval(musicInterval);
+                        musicInterval = null;
+                    }
+                }
+            });
+
+            // Partículas no fundo
+            const particlesContainer = document.getElementById('particles-container');
+            const symbols = ['❤️', '🤍', '✨', '🌸', '💫'];
+
+            function createParticle() {
+                const particle = document.createElement('div');
+                particle.classList.add('floating-heart');
+                particle.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+                particle.style.left = Math.random() * 100 + 'vw';
+                particle.style.fontSize = (Math.random() * 10 + 12) + 'px';
+                const duration = Math.random() * 8 + 8;
+                particle.style.animationDuration = duration + 's';
+                particlesContainer.appendChild(particle);
+                setTimeout(() => particle.remove(), duration * 1000);
+            }
+            setInterval(createParticle, 1200);
+
+            // CARTA COM TEXTO NORMALIZADO
+            const envelope = document.getElementById('envelope');
+            const letterPaper = document.getElementById('letter-paper');
+            const closeLetterBtn = document.getElementById('close-letter');
+            const typewriterTextEl = document.getElementById('typewriter-text');
+
+            const letterContent = `Querido Miguel 🤍\n\nHoje completamos um mês de namoro 🎉 E quero muito que essa data aconteça mais vezes, gosto bastante de passar tempo ao seu lado e gostaria de dizer que te amo muito, e esse app é apenas uma forma de demonstrar o carinho enorme que eu sinto por você .ᐟ\n\n── ⋆⋅🤍⋅⋆ ──`;
+
+            function runTypewriter(text, element, speed = 25) {
+                element.textContent = '';
+                const textArray = Array.from(text); 
+                let i = 0;
+                function type() {
+                    if (i < textArray.length) {
+                        element.textContent += textArray[i];
+                        i++;
+                        setTimeout(type, speed);
+                    }
+                }
+                type();
+            }
+
+            envelope.addEventListener('click', () => {
+                envelope.classList.add('hidden');
+                letterPaper.classList.remove('hidden');
+                runTypewriter(letterContent, typewriterTextEl);
+                createBurstHearts();
+            });
+
+            closeLetterBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                letterPaper.classList.add('hidden');
+                envelope.classList.remove('hidden');
+            });
+
+            function createBurstHearts() {
+                for (let i = 0; i < 6; i++) {
+                    const heart = document.createElement('div');
+                    heart.textContent = '🤍';
+                    heart.style.position = 'absolute';
+                    heart.style.left = '50%';
+                    heart.style.top = '50%';
+                    heart.style.fontSize = '1.2rem';
+                    heart.style.pointerEvents = 'none';
+                    heart.style.transition = 'all 0.8s ease-out';
+                    document.body.appendChild(heart);
+
+                    const angle = (i / 6) * 360;
+                    const distance = 60 + Math.random() * 40;
+                    const rad = angle * (Math.PI / 180);
+                    const tx = Math.cos(rad) * distance;
+                    const ty = Math.sin(rad) * distance;
+
+                    setTimeout(() => {
+                        heart.style.transform = `translate(${tx}px, ${ty}px) scale(1.4)`;
+                        heart.style.opacity = '0';
+                    }, 50);
+
+                    setTimeout(() => heart.remove(), 900);
+                }
+            }
+
+            // Elogios
+            const messagesPool = [
+                "Miguel, você tem um sorriso que ilumina qualquer dia cinzento.",
+                "Sua inteligência e seu jeito de enxergar o mundo são simplesmente admiráveis.",
+                "Estar perto de você traz uma paz indescritível para o coração.",
+                "Você é dono de uma energia leve e contagiante que todo mundo ama.",
+                "Sua gentileza com as pessoas ao redor mostra o tamanho do seu coração.",
+                "Tem uma luz em você que se destaca em qualquer lugar.",
+                "Sua autenticidade é uma das suas qualidades mais bonitas.",
+                "Você tem um dom natural para fazer as pessoas se sentirem especiais.",
+                "A sua presença transforma momentos comuns em lembranças inesquecíveis.",
+                "Seu jeito atencioso e carinhoso é algo raro e precioso.",
+                "Você é sinônimo de bom gosto, elegância e leveza.",
+                "Sua risada é uma das melhores melodias que existem.",
+                "Admiro muito a sua força, sua garra e a forma como você leva a vida.",
+                "Você merece todo o sucesso e todo o amor que o mundo pode oferecer.",
+                "Simplesmente obrigado por ser essa pessoa maravilhosa, Miguel."
+            ];
+
+            const messageTextEl = document.getElementById('dynamic-message');
+            const newMessageBtn = document.getElementById('new-message-btn');
+            let lastIndex = -1;
+
+            newMessageBtn.addEventListener('click', () => {
+                let randomIndex;
+                do {
+                    randomIndex = Math.floor(Math.random() * messagesPool.length);
+                } while (randomIndex === lastIndex && messagesPool.length > 1);
+                lastIndex = randomIndex;
+                messageTextEl.style.opacity = '0';
+                setTimeout(() => {
+                    messageTextEl.textContent = messagesPool[randomIndex];
+                    messageTextEl.style.opacity = '1';
+                }, 200);
+            });
+
+            // Compartilhar Amor
+            const shareLoveBtn = document.getElementById('share-love-btn');
+            const shareLoveText = document.getElementById('share-love-text');
+            const toast = document.getElementById('toast');
+            let loveCount = 0;
+            let lastLoveIndex = -1;
+            let toastTimeout;
+
+            const lovePhrases = [
+                "Seu sorriso ilumina tudo!",
+                "Você tem um coração de ouro.",
+                "O mundo é mais bonito com você.",
+                "Sua bondade não tem fim.",
+                "Que energia maravilhosa você tem!",
+                "Sua essência é rara e preciosa.",
+                "Você traz paz para quem te rodeia.",
+                "Seu carinho transforma dias ruins.",
+                "Sua presença é um presente.",
+                "Você é simplesmente incrível, Miguel!"
+            ];
+
+            shareLoveBtn.addEventListener('click', () => {
+                if (loveCount >= 10) return;
+                loveCount++;
+
+                if (loveCount < 10) {
+                    let randomLoveIndex;
+                    do {
+                        randomLoveIndex = Math.floor(Math.random() * lovePhrases.length);
+                    } while (randomLoveIndex === lastLoveIndex && lovePhrases.length > 1);
+                    lastLoveIndex = randomLoveIndex;
+
+                    const randomPhrase = lovePhrases[randomLoveIndex];
+                    showToast(`✨ ${randomPhrase} <br><span class="highlight">(${loveCount}/10)</span>`);
+                } else {
+                    showToast(`💖 <b>Parabéns!</b><br>Você atingiu o limite de amor hoje. O mundo é um lugar melhor com você, Miguel!`);
+                    shareLoveBtn.disabled = true;
+                    shareLoveText.textContent = "Limite de Amor Atingido 💖";
+                }
+            });
+
+            function showToast(htmlContent) {
+                clearTimeout(toastTimeout);
+                toast.innerHTML = htmlContent;
+                toast.classList.add('show');
+                
+                toastTimeout = setTimeout(() => {
+                    toast.classList.remove('show');
+                }, 3500);
+            }
+
+        });
+    </script>
+</body>
+</html>
